@@ -373,6 +373,10 @@ Decide each one explicitly, before the date:
 Record each one in an exception register. An unsupported system with a decision, an owner and a
 review date is a managed risk. One without them is a finding waiting for an auditor.
 
+The program closes when every system is done or sits in the register with an owner. Hand the
+register to the team that runs the estate, and capture the lessons learned for the next
+end-of-support date.
+
 ---
 
 ## Templates
