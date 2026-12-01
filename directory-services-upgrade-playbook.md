@@ -405,7 +405,8 @@ uncovered but did not own:
 - **Service account governance,** from the Step 5 records.
 
 **Hand both over by name, with the evidence.** A clean delivery is a weak argument for funding the
-next program unless the uncovered work is written down where a decision-maker will see it.
+next program unless the uncovered work is written down where a decision-maker will see it. Capture
+the lessons learned in the same close-out, so the next directory program starts from them.
 
 ---
 

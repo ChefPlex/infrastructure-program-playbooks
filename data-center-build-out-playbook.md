@@ -291,7 +291,7 @@ Before it goes live, settle:
 
 NIST SP 800-88 Rev. 2 covers media sanitization, which it describes this way: "Media sanitization refers to a process that renders access to target data on the media infeasible for a given level of effort" ([NIST CSRC](https://csrc.nist.gov/pubs/sp/800/88/r2/final), as of October 2026). SP 800-53 Rev. 5 MP-6 (media protection family) requires organizations to "Sanitize [Assignment: organization-defined system media] prior to disposal, release out of organizational control, or release for reuse." Plan the sanitization method with your security team, keep a record per device, and do not let old arrays leave a facility on a trade-in until that record exists.
 
-Then close the paper: cancel circuits, end support on retired hardware, return space, and update the inventory. Retired equipment that is still billed is a common and quiet cost.
+Then close the paper: cancel circuits, end support on retired hardware, return space, and update the inventory. Retired equipment that is still billed is a common and quiet cost. Last, confirm who owns the running sites from here, and capture the lessons learned so the next build-out starts from them.
 
 ---
 
