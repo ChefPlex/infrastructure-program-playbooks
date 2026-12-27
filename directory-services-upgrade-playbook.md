@@ -399,8 +399,11 @@ uncovered but did not own:
 - **LDAP signing and channel binding enforcement.** Microsoft's KB4520412 says the March 2020
   updates, and updates in the foreseeable future, "will not change LDAP signing or LDAP channel
   binding default policies or their registry equivalent on new or existing Active Directory domain
-  controllers." Nobody enforces it for you. The consumer list from Step 4 is most of the
-  preparation, and Microsoft's own sequencing is to fix the clients first: "After no such events are
+  controllers." Updates will not enforce it for you, but a new release can.
+  [Windows Server 2025](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-signing)
+  requires LDAP signing by default on new Active Directory deployments, and on an upgrade where no
+  signing policy is set. If any new DC will run 2025, set the policy on purpose and test the unsigned
+  binders before the first one goes in. The consumer list from Step 4 is most of the preparation, and Microsoft's own sequencing is to fix the clients first: "After no such events are
   observed for an extended period, we recommend that you configure the server to reject such binds."
 - **Service account governance,** from the Step 5 records.
 
@@ -439,7 +442,8 @@ needs to join. Nobody could name a
 2025-level feature the business needed. The program recorded 2016 as the target, with the revisit
 trigger written as: *when the distribution-site DCs are replaced, or reach their own end of
 support*. The choice of Windows Server 2022 for the new DCs came out of the same decision: at the
-2016 level, 2022 and 2025 both work, and the team already had a hardened 2022 build.
+2016 level, 2022 and 2025 both work, and the team already had a hardened 2022 build. It also kept
+the stricter LDAP signing defaults in 2025 out of the way until the unsigned binders were fixed.
 
 **The binders.** Thirty days of event 2889 across all DCs produced about 140 distinct client
 addresses. Roughly 40 were applications, 70 were devices (printers, scanners, badge readers, two
@@ -491,12 +495,13 @@ the consumer list and account register attached.
 
 ## Sources
 
-All accessed and current as of October 2026.
+All accessed and current as of October 2026, except the LDAP signing overview, read in December 2026.
 
 - Microsoft Learn, [Active Directory Domain Services functional levels](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/active-directory-functional-levels): interoperability matrix, recommendation to use the highest supportable level, FRS and DFSR notes.
 - Microsoft Learn, [Upgrade domain controllers to a newer version of Windows Server](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/upgrade-domain-controllers): recommended upgrade method, FSMO prerequisites, minimum forest functional levels for new DCs, adprep, functional level rollback limits.
 - Microsoft Learn, [Raise Active Directory domain and forest functional levels](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/raise-active-directory-domain-forest-functional-levels): irreversibility, the caution against raising past the oldest DC, effect on applications.
 - Microsoft Learn, [How to enable LDAP signing in Windows Server](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/enable-ldap-signing-in-windows-server): events 2886 to 2889 and the advice on when to reject insecure binds.
+- Microsoft Learn, [LDAP signing for Active Directory Domain Services](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-signing): signing defaults in Windows Server 2025 for new deployments and upgrades.
 - Microsoft Support, [2020, 2023, and 2024 LDAP channel binding and LDAP signing requirements for Windows (KB4520412)](https://support.microsoft.com/topic/2020-2023-and-2024-ldap-channel-binding-and-ldap-signing-requirements-for-windows-kb4520412-ef185fb8-00f7-167d-744c-f299a66fc00a): event 2889 trigger, channel binding settings, default policies unchanged.
 - Microsoft Learn, [Demoting domain controllers and domains](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/demoting-domain-controllers-and-domains--level-200-): forced demotion and orphaned metadata.
 - Microsoft Learn, [Secure on-premises service accounts](https://learn.microsoft.com/en-us/entra/architecture/service-accounts-on-premises): finding and documenting service accounts, gMSA recommendation.

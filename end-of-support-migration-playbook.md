@@ -50,7 +50,9 @@ customers who need to run certain legacy Microsoft products past the end of supp
 secure while one migrates to a newer, supported platform."
 
 Read that as the vendor telling you the extension has an end too. On the same overview page, the ESU
-window for one recent server generation was listed as three years, and it ended on October 13, 2026. Your
+window for one recent server generation was listed as three years, and it ended on October 13, 2026. The
+next one is close behind: [Windows Server 2016](https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016)
+leaves support on January 12, 2027, with paid updates listed to January 2030. Your
 program should treat any extension as a bridge with a published far bank, never as a place to stay.
 
 Three public sources set the expectation your security and audit teams will hold you to:
